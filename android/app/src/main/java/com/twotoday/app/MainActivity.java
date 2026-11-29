@@ -1,6 +1,7 @@
 package com.twotoday.app;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.NotificationManager;
 import android.content.Intent;
@@ -17,6 +18,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.window.OnBackInvokedDispatcher;
 import android.widget.FrameLayout;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -72,6 +74,9 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        if (Build.VERSION.SDK_INT >= 33) { // Android 13 and later hand over the back button and gesture this way
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
+        }
         web.loadUrl(HOME);
     }
 
@@ -137,10 +142,16 @@ public class MainActivity extends Activity {
         return Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED;
     }
 
-    @Override
-    public void onBackPressed() {
+    /** Back goes to the previous screen of the app, and out of the app from its first screen. */
+    void back() {
         if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        else finish();
+    }
+
+    @Override
+    @SuppressLint("GestureBackNavigation") // Android 13 and later use the callback set in onCreate; this serves Android 12 and earlier
+    public void onBackPressed() {
+        back();
     }
 
     /** What the page can ask the phone to do. Called from app.js as Android.xxx(). */
@@ -234,6 +245,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public int version() {
             return BuildConfig.VERSION_CODE;
+        }
+
+        /** True in the Google Play edition, where updates come through Play. */
+        @JavascriptInterface
+        public boolean play() {
+            return BuildConfig.PLAY;
         }
 
         @JavascriptInterface

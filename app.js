@@ -222,17 +222,17 @@
         <button class="ghost" data-act="test">Send a test reminder</button>${tested ? `<p><b>${esc(tested)}</b></p>` : ''}
         <p>If reminders do not arrive, open Two Today in the phone's settings and set Battery to Unrestricted. On Xiaomi, Oppo and Huawei phones also allow Autostart.</p>
         <button class="ghost" data-act="battery">Open phone settings</button></section>`;
-      const newApp = +store.get('latestApp') > A.version(), note = store.get('note');
+      const newApp = !A.play() && +store.get('latestApp') > A.version(), note = store.get('note'); // Google Play delivers its own updates
       store.set('note', '');
       body += `<section class="set"><h2>Updates</h2>
-        <p>App version ${esc(A.versionName())} · cards version ${A.contentVersion()}. Corrected cards arrive by themselves once a day.</p>
+        <p>App version ${esc(A.versionName())} · cards version ${A.contentVersion()}. Corrected cards arrive by themselves once a day${A.play() ? '; the app itself updates through Google Play' : ''}.</p>
         ${newApp ? `<p><b>A new app version is ready.</b> Download it and tap Install; your settings and progress stay.</p><a class="primary" href="${APK}" target="_blank" rel="noopener">Download the update</a>` : ''}
         <button class="ghost" data-act="update">Check for updates</button>${note ? `<p><b>${esc(note)}</b></p>` : ''}
         <p class="fine">${esc(A.status())}</p></section>`;
     } else {
       body = `<section class="set"><h2>Get the Android app</h2><p>A daily reminder at the time you choose, and a home-screen widget.</p><a class="primary" href="${APK}">Download for Android</a></section>`;
     }
-    page('Settings', body + `<section class="set"><h2>About</h2><p>Two short halachot a day for Sefardim, summarised from Yalkut Yosef, with a link to the source on yalkut.info. The days follow the calendar of Eretz Yisrael. These are summaries for learning; for a ruling in your own case, ask your rav.</p><p>Two Today counts how many times a day it is opened and finished. Nothing that identifies you is collected.</p></section>`);
+    page('Settings', body + `<section class="set"><h2>About</h2><p>Two short halachot a day for Sefardim, summarised from Yalkut Yosef, with a link to the source on yalkut.info. The days follow the calendar of Eretz Yisrael. These are summaries for learning; for a ruling in your own case, ask your rav.</p><p>Two Today counts how many times a day it is opened and finished. Nothing that identifies you is collected. <a href="${SITE}privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></section>`);
   }
 
   // ---- actions
@@ -334,7 +334,7 @@
 
   // The Android shell reports back after "Check for updates": 'cards' (newer cards downloaded), 'same' or 'error'.
   window.onUpdateChecked = (outcome) => {
-    const newApp = +store.get('latestApp') > A.version();
+    const newApp = !A.play() && +store.get('latestApp') > A.version();
     store.set('note', outcome === 'error' ? 'Could not check. Is the phone online?' : outcome === 'cards' ? 'New cards downloaded.' : newApp ? '' : 'Everything is up to date.');
     if (outcome === 'cards') location.reload(); // load the new cards straight away
     else if (location.hash === '#settings') settings();

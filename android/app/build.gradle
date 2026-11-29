@@ -6,13 +6,16 @@ android {
     defaultConfig {
         applicationId 'com.twotoday.app'
         minSdk 26
-        targetSdk 35
-        versionCode 8
-        versionName '1.7'
+        targetSdk 36
+        versionCode 9
+        versionName '1.8'
+        // -PPLAY=1 builds the Google Play edition: Play delivers its updates, so it never offers the direct download.
+        buildConfigField 'boolean', 'PLAY', project.hasProperty('PLAY') ? 'true' : 'false'
     }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     // The signing key is never in the repo. Build with: gradle assembleRelease -PTT_STORE=/path/twotoday.jks -PTT_PASS=...
+    // For Google Play: gradle bundleRelease -PPLAY=1 -PTT_STORE=... -PTT_PASS=...  (gives app-release.aab)
     signingConfigs {
         release {
             if (project.hasProperty('TT_STORE')) {

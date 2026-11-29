@@ -34,3 +34,9 @@ The Android app (`android/`, plain Java, no libraries) is a thin shell around th
 Publishing is by pushing to `main` (Vercel deploys from git).
 
 The cards are summaries for learning and are awaiting rabbinic review.
+
+## Google Play
+
+- `gradle bundleRelease -PPLAY=1 -PTT_STORE=... -PTT_PASS=...` builds the Play edition (`app-release.aab`). It is the same app, except that it never offers the direct download: Play delivers its updates.
+- `store/` holds what Play Console needs: the bundle, the icon, the feature graphic, the screenshots, and `PLAY-STORE-BOT-INSTRUCTIONS.md`, a step-by-step brief with every listing text and form answer.
+- `privacy.html` is the privacy policy the store listing links to.

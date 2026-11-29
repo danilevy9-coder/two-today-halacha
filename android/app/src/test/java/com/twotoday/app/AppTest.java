@@ -147,6 +147,13 @@ public class AppTest {
         assertTrue(bridge(a).status().contains("Android"));
     }
 
+    @Test public void backLeavesTheAppFromItsFirstScreen() {
+        MainActivity a = app();
+        a.back();
+        assertTrue(a.isFinishing());
+        assertFalse(bridge(a).play()); // the direct-download edition offers its own updates
+    }
+
     @Test public void turningAReminderOnAsksForPermission() {
         MainActivity a = app();
         bridge(a).setReminder("07:30");
