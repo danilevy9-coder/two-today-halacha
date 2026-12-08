@@ -151,7 +151,7 @@ public class AppTest {
         MainActivity a = app();
         a.back();
         assertTrue(a.isFinishing());
-        assertFalse(bridge(a).play()); // the direct-download edition offers its own updates
+        assertEquals(BuildConfig.PLAY, bridge(a).play()); // true only in the Google Play edition
     }
 
     @Test public void turningAReminderOnAsksForPermission() {

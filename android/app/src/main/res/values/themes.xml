@@ -7,5 +7,6 @@
     </style>
     <color name="bg">#101A17</color>
     <color name="lime">#DAFA89</color>
+    <color name="icon_bg">#12223C</color> <!-- the navy at the edge of the launcher artwork -->
     <color name="ink">#F1F4E9</color>
 </resources>

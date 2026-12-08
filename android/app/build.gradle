@@ -7,8 +7,8 @@ android {
         applicationId 'com.twotoday.app'
         minSdk 26
         targetSdk 36
-        versionCode 9
-        versionName '1.8'
+        versionCode 10
+        versionName '1.9'
         // -PPLAY=1 builds the Google Play edition: Play delivers its updates, so it never offers the direct download.
         buildConfigField 'boolean', 'PLAY', project.hasProperty('PLAY') ? 'true' : 'false'
     }

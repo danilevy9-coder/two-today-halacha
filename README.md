@@ -40,3 +40,4 @@ The cards are summaries for learning and are awaiting rabbinic review.
 - `gradle bundleRelease -PPLAY=1 -PTT_STORE=... -PTT_PASS=...` builds the Play edition (`app-release.aab`). It is the same app, except that it never offers the direct download: Play delivers its updates.
 - `store/` holds what Play Console needs: the bundle, the icon, the feature graphic, the screenshots, and `PLAY-STORE-BOT-INSTRUCTIONS.md`, a step-by-step brief with every listing text and form answer.
 - `privacy.html` is the privacy policy the store listing links to.
+- On the phone the app is called **Daily Halacha** (`app_name` in `strings.xml`); the package stays `com.twotoday.app`. The launcher icon is `mipmap-*/ic_launcher_foreground.png`, made from `store/source/icon-original-1024.png`, padded so that 72 of its 108 units show.

@@ -27,7 +27,7 @@ Ask for these in one message:
 
 Use these for any question the console asks.
 
-- Package name: `com.twotoday.app`. Version 1.8 (version code 9). Targets Android 16 (API level 36). Minimum Android 8.0.
+- Package name: `com.twotoday.app`. Version 1.9 (version code 10). Targets Android 16 (API level 36). Minimum Android 8.0.
 - What it does: shows two short Jewish-law (halacha) cards a day in English, with a daily reminder, a list of past days, favourites, sharing and a home-screen widget.
 - Free. No ads. No in-app purchases. No accounts or sign-in. No user-to-user features. No user-generated content.
 - Permissions: internet, notifications, exact alarms (for the daily reminder), start after restart. Nothing else.
@@ -39,7 +39,7 @@ Use these for any question the console asks.
 
 Download these to the computer; the console needs them uploaded from disk.
 
-- App bundle: https://github.com/danilevy9-coder/two-today-halacha/raw/main/store/two-today-1.8.aab
+- App bundle: https://github.com/danilevy9-coder/two-today-halacha/raw/main/store/daily-halacha-1.9.aab
 - App icon (512 x 512): https://github.com/danilevy9-coder/two-today-halacha/raw/main/store/icon-512.png
 - Feature graphic (1024 x 500): https://github.com/danilevy9-coder/two-today-halacha/raw/main/store/feature-1024x500.png
 - Phone screenshots (1080 x 1920), in this order:
@@ -159,7 +159,7 @@ Graphics: upload the icon, the feature graphic and the five phone screenshots in
 3. **Testers:** create an email list called `Two Today testers` and paste the owner's tester addresses. Feedback email: the owner's contact email. Save.
 4. **Create new release.**
    - App signing: choose Play App Signing with a **Google-generated key** (the default). This means accepting terms: stop and ask the owner first.
-   - Upload `two-today-1.8.aab`.
+   - Upload `daily-halacha-1.9.aab`.
    - Release name: keep the suggested name.
    - Release notes:
 
@@ -192,7 +192,7 @@ Google's review of the test release can take from a few hours to several days.
 2. The form asks about the test (how testers were found, what feedback they gave, what was changed, why the app is ready). **Stop and ask the owner for the real answers.** Do not write these from imagination. Facts you may use: the app's purpose and audience are in "Facts about the app"; expected audience is English-speaking Sefardi Jews who want a short daily halacha.
 3. Google normally answers within about a week. When production access is granted, go to **Production**:
    - Countries / regions: all.
-   - **Create new release**, choose **Add from library** and pick the same bundle (1.8, version code 9), unless the developer has supplied a newer one.
+   - **Create new release**, choose **Add from library** and pick the same bundle (1.9, version code 10), unless the developer has supplied a newer one.
    - Release notes:
 
 ```
